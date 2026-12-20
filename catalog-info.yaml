@@ -1,0 +1,42 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: lab-samples-api
+  description: ASP.NET Core service for registering, retrieving and receiving samples in memory.
+  annotations:
+    catalog.example.org/ownership-status: proposed
+    catalog.example.org/system-status: proposed
+    catalog.example.org/build-command: 'dotnet build LabSamples.slnx'
+    catalog.example.org/test-command: 'dotnet test LabSamples.slnx'
+  links:
+    - title: Project structure and responsibilities
+      url: https://github.com/VamsiTokala/lab-samples-api/blob/main/AGENTS.md#project-structure
+    - title: OpenAPI contract
+      url: https://github.com/VamsiTokala/lab-samples-api/blob/main/openapi.json
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/lab-samples-maintainers
+  system: system:default/lab-samples
+  providesApis: [api:default/lab-samples-v1]
+  consumesApis: []
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: lab-samples-v1
+  description: Sample registration, lookup and receipt over HTTP.
+  annotations:
+    catalog.example.org/ownership-status: proposed
+    catalog.example.org/system-status: proposed
+  links:
+    - title: Samples controller
+      url: https://github.com/VamsiTokala/lab-samples-api/blob/main/src/LabSamples.Api/SamplesController.cs
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/lab-samples-maintainers
+  system: system:default/lab-samples
+  definition:
+    $text: ./openapi.json
